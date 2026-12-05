@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Energy Masszázs Mende – Test • Lélek • Egyensúly</title>
+<meta name="description" content="Energy Masszázs Mende: sport, svéd, relax, aromaolajos és más masszázsok, kedvezményes bérletek és aktuális szabad időpontok. Foglalj most!">
+<meta name="theme-color" content="#0d0a07">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="hu_HU">
+<meta property="og:title" content="Energy Masszázs Mende – Test • Lélek • Egyensúly">
+<meta property="og:description" content="Masszázs Mendén: árlista, bérletek, szabad időpontok. Foglalj még ma!">
+<meta property="og:image" content="assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<style>
+:root{
+  --bg:#0d0a07;
+  --bg-2:#16110b;
+  --card:#1c150d;
+  --line:rgba(232,195,106,.28);
+  --gold-1:#fbe6a1;
+  --gold-2:#e8c36a;
+  --gold-3:#b8862b;
+  --cream:#f6ecd2;
+  --muted:#bfae88;
+  --wine:#8c1226;
+  --wine-2:#5e0a18;
+  --gold-grad:linear-gradient(135deg,#fbe6a1 0%,#e8c36a 35%,#b8862b 70%,#f3d27a 100%);
+  --wine-grad:linear-gradient(135deg,#a3142b 0%,#6b0c1c 100%);
+  --radius:20px;
+  --script:'Great Vibes','Brush Script MT','Segoe Script',cursive;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Montserrat',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{
+  background:
+    radial-gradient(1100px 600px at 85% -10%,rgba(184,134,43,.22),transparent 60%),
+    radial-gradient(900px 600px at -10% 30%,rgba(140,18,38,.18),transparent 60%),
+    var(--bg);
+  color:var(--cream);
+  font-family:var(--sans);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,92%);margin-inline:auto}
+section{padding:92px 0;position:relative}
+
+.gold-text{background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.script{font-family:var(--script);font-weight:400}
+.eyebrow{font-size:.78rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold-2);font-weight:600}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.1}
+h2{font-size:clamp(2.1rem,5vw,3.4rem);margin:.35rem 0 .6rem}
+.lead{color:var(--muted);max-width:60ch}
+.section-head{text-align:center;margin-bottom:46px}
+.section-head .lead{margin-inline:auto}
+.divider{display:flex;align-items:center;gap:14px;justify-content:center;margin:14px 0 0;color:var(--gold-2)}
+.divider::before,.divider::after{content:"";height:1px;width:70px;background:linear-gradient(90deg,transparent,var(--gold-2))}
+.divider::after{transform:scaleX(-1)}
+.divider svg{width:26px;height:26px}
+
+/* Buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:15px 30px;border-radius:999px;font-weight:600;font-size:.92rem;letter-spacing:.06em;
+  border:1px solid transparent;cursor:pointer;transition:transform .25s,box-shadow .25s,filter .25s;
+}
+.btn-gold{background:var(--gold-grad);color:#2a1a04;box-shadow:0 8px 30px rgba(232,195,106,.28)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(232,195,106,.45);filter:brightness(1.06)}
+.btn-ghost{border-color:var(--gold-2);color:var(--gold-1);background:rgba(232,195,106,.06)}
+.btn-ghost:hover{background:rgba(232,195,106,.16);transform:translateY(-2px)}
+
+/* Nav */
+header{
+  position:fixed;inset:0 0 auto 0;z-index:50;
+  backdrop-filter:blur(14px);background:rgba(13,10,7,.72);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand svg{width:34px;height:34px}
+.brand span{font-family:var(--script);font-size:1.7rem;line-height:1}
+.nav ul{display:flex;gap:28px;list-style:none;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase}
+.nav ul a{color:var(--muted);transition:color .2s}
+.nav ul a:hover{color:var(--gold-1)}
+.nav .btn{padding:10px 22px;font-size:.8rem}
+@media(max-width:860px){.nav ul{display:none}}
+
+/* Hero */
+.hero{min-height:100svh;display:flex;align-items:center;padding:130px 0 80px;overflow:hidden}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(circle at 78% 40%,rgba(251,230,161,.16),transparent 42%),
+    repeating-radial-gradient(circle at 78% 40%,transparent 0 46px,rgba(232,195,106,.05) 47px 48px);
+  pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;position:relative}
+.hero h1{font-size:clamp(3rem,8vw,6rem);}
+.hero h1 .script{display:block;font-size:1.18em;line-height:.95}
+.hero h1 .place{display:block;font-size:.4em;letter-spacing:.4em;text-transform:uppercase;font-family:var(--serif);margin-top:.5em;color:var(--gold-1)}
+.tagline{font-family:var(--serif);font-style:italic;font-size:1.5rem;color:var(--gold-1);margin:22px 0 10px}
+.hero p.lead{font-size:1.05rem;margin-bottom:32px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px}
+.promo-chip{
+  display:inline-flex;align-items:center;gap:10px;margin-bottom:26px;
+  background:var(--wine-grad);border:1px solid rgba(251,230,161,.45);border-radius:999px;
+  padding:8px 18px;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;
+  box-shadow:0 0 0 4px rgba(140,18,38,.2);
+}
+.promo-chip b{font-size:1.05rem;color:var(--gold-1)}
+.hero-art{position:relative;aspect-ratio:1;display:grid;place-items:center}
+.hero-art .ring{position:absolute;inset:6%;border-radius:50%;border:1px solid var(--line);animation:spin 60s linear infinite}
+.hero-art .ring.r2{inset:16%;border-style:dashed;animation-duration:90s;animation-direction:reverse}
+.hero-art .glow{position:absolute;inset:22%;border-radius:50%;background:radial-gradient(circle,rgba(251,230,161,.35),transparent 70%);filter:blur(10px)}
+.hero-art .lotus{width:62%;filter:drop-shadow(0 0 28px rgba(232,195,106,.45));animation:float 6s ease-in-out infinite}
+.price-badge{
+  position:absolute;right:2%;bottom:8%;width:132px;height:132px;border-radius:50%;
+  display:grid;place-items:center;text-align:center;
+  background:var(--wine-grad);border:2px solid var(--gold-2);
+  box-shadow:0 0 0 6px rgba(232,195,106,.15),0 14px 40px rgba(0,0,0,.5);transform:rotate(-8deg);
+}
+.price-badge b{display:block;font-family:var(--serif);font-size:2.4rem;line-height:1;color:var(--gold-1)}
+.price-badge small{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{50%{transform:translateY(-12px)}}
+@media(max-width:860px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-art{max-width:340px;margin:0 auto;order:-1}
+  .hero{padding-top:110px;text-align:center}
+  .hero .lead{margin-inline:auto}
+  .hero-actions{justify-content:center}
+}
+
+/* Promo ribbon */
+.ribbon{
+  background:var(--wine-grad);border-block:1px solid rgba(251,230,161,.4);
+  padding:18px 0;overflow:hidden;white-space:nowrap;
+}
+.ribbon-track{display:inline-flex;gap:46px;animation:marquee 32s linear infinite;font-family:var(--serif);font-size:1.35rem;font-weight:600}
+.ribbon-track span::after{content:"✦";margin-left:46px;color:var(--gold-2)}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* Services */
+.tabs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.tab{
+  background:transparent;border:1px solid var(--line);color:var(--muted);
+  padding:10px 22px;border-radius:999px;cursor:pointer;font:600 .82rem var(--sans);letter-spacing:.08em;
+  transition:.25s;
+}
+.tab[aria-selected="true"]{background:var(--gold-grad);color:#2a1a04;border-color:transparent}
+.price-table{
+  background:linear-gradient(180deg,var(--card),#120d08);
+  border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  box-shadow:0 30px 70px rgba(0,0,0,.45);
+}
+.pt-head,.pt-row{display:grid;grid-template-columns:2.2fr repeat(4,1fr);align-items:center;padding:16px 26px;gap:10px}
+.pt-head{background:rgba(232,195,106,.08);font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-2);font-weight:600}
+.pt-head span:not(:first-child),.pt-row .p{text-align:center}
+.pt-row{border-top:1px solid rgba(232,195,106,.12);transition:background .2s}
+.pt-row:hover{background:rgba(232,195,106,.05)}
+.pt-row .name{font-family:var(--serif);font-size:1.3rem;font-weight:600;display:flex;align-items:center;gap:12px}
+.pt-row .name i{
+  width:34px;height:34px;border-radius:50%;border:1px solid var(--gold-2);display:grid;place-items:center;
+  font-style:normal;font-size:.95rem;flex:none;background:rgba(232,195,106,.08)
+}
+.p{font-weight:600;font-size:.98rem}
+.p s{display:block;color:var(--muted);font-size:.74rem;font-weight:400}
+.p em{font-style:normal;color:var(--gold-1)}
+.p.none{color:rgba(191,174,136,.35)}
+.discount-note{text-align:center;margin-top:18px;color:var(--muted);font-size:.85rem}
+.discount-note b{color:var(--gold-1)}
+@media(max-width:720px){
+  .pt-head{display:none}
+  .pt-row{grid-template-columns:repeat(4,1fr);padding:18px 14px;row-gap:12px}
+  .pt-row .name{grid-column:1/-1;font-size:1.25rem}
+  .p::before{content:attr(data-d);display:block;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-2);font-weight:500}
+}
+
+/* Passes */
+.passes{background:linear-gradient(180deg,transparent,rgba(140,18,38,.12),transparent)}
+.pass-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.pass{
+  position:relative;padding:30px 22px;border-radius:var(--radius);text-align:center;
+  background:linear-gradient(180deg,var(--card),#120d08);border:1px solid var(--line);
+  transition:transform .3s,border-color .3s,box-shadow .3s;
+}
+.pass:hover{transform:translateY(-6px);border-color:var(--gold-2);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.pass h3{font-size:2.3rem}
+.pass h3 small{display:block;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-2);font-family:var(--sans);font-weight:600;margin-top:4px}
+.pass .opt{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid rgba(232,195,106,.15);padding:14px 0 0;margin-top:14px;font-size:.86rem;color:var(--muted)}
+.pass .opt b{font-family:var(--serif);font-size:1.45rem;color:var(--gold-1)}
+.pass .tag{
+  position:absolute;top:-13px;left:50%;transform:translateX(-50%);
+  background:var(--wine-grad);border:1px solid var(--gold-2);border-radius:999px;padding:3px 14px;
+  font-size:.7rem;font-weight:700;letter-spacing:.1em;white-space:nowrap;
+}
+.pass-note{text-align:center;margin-top:24px;color:var(--muted);font-size:.86rem}
+@media(max-width:980px){.pass-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.pass-grid{grid-template-columns:1fr}}
+
+/* Slots */
+.slot-box{
+  background:linear-gradient(160deg,#241a0e,#120d08);border:1px solid var(--line);border-radius:28px;
+  padding:clamp(24px,4vw,46px);position:relative;overflow:hidden;
+}
+.slot-box::after{content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(163,20,43,.35),transparent 70%)}
+.slot-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;margin-bottom:26px;position:relative;z-index:1}
+.slot-top .off{background:var(--wine-grad);border:1px solid var(--gold-2);border-radius:14px;padding:10px 22px;font-family:var(--serif);font-size:1.5rem;font-weight:700}
+.slot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;position:relative;z-index:1}
+.day{
+  background:rgba(246,236,210,.96);color:#2b1c0a;border-radius:16px;padding:16px 18px;
+  box-shadow:inset 0 0 0 1px rgba(184,134,43,.6);
+}
+.day h4{font-family:var(--serif);font-size:1.2rem;display:flex;justify-content:space-between;gap:8px;color:#6b0c1c}
+.day h4 span{font-weight:500;color:#7a5a20;font-size:.95rem}
+.times{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.times a{
+  padding:6px 13px;border-radius:999px;background:var(--wine-grad);color:var(--gold-1);
+  font-weight:600;font-size:.86rem;transition:transform .2s,filter .2s;
+}
+.times a:hover{transform:scale(1.08);filter:brightness(1.2)}
+.slot-empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:20px 0;position:relative;z-index:1}
+.slot-cta{text-align:center;margin-top:30px;position:relative;z-index:1}
+
+/* About */
+.about-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.feat{padding:34px 28px;border:1px solid var(--line);border-radius:var(--radius);background:rgba(28,21,13,.6);text-align:center}
+.feat svg{width:46px;height:46px;margin:0 auto 14px;color:var(--gold-2)}
+.feat h3{font-size:1.8rem;margin-bottom:8px}
+.feat p{color:var(--muted);font-size:.93rem}
+@media(max-width:860px){.about-grid{grid-template-columns:1fr}}
+
+/* Location + contact */
+.loc{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:stretch}
+.loc-card{padding:40px;border-radius:28px;border:1px solid var(--line);background:linear-gradient(160deg,#241a0e,#120d08)}
+.loc-card h3{font-size:2.4rem;margin:8px 0 14px}
+.pin{display:flex;align-items:center;gap:12px;font-size:1.1rem;margin-bottom:20px;color:var(--gold-1)}
+.pin svg{width:30px;height:30px;color:var(--gold-2);flex:none}
+.contact-list{display:grid;gap:12px;margin:22px 0}
+.contact-list a{display:flex;align-items:center;gap:12px;padding:14px 18px;border:1px solid var(--line);border-radius:14px;transition:.25s}
+.contact-list a:hover{border-color:var(--gold-2);background:rgba(232,195,106,.08);transform:translateX(4px)}
+.contact-list b{font-weight:600}
+.contact-list small{color:var(--muted);display:block;font-size:.78rem}
+.cta-card{
+  display:flex;flex-direction:column;justify-content:center;text-align:center;
+  background:var(--wine-grad);border:1px solid rgba(251,230,161,.5)
+}
+.cta-card .script{font-size:3.2rem;line-height:1;color:var(--gold-1)}
+.cta-card p{margin:14px 0 24px;color:#f1dcc1}
+@media(max-width:860px){.loc{grid-template-columns:1fr}.loc-card{padding:28px}}
+
+footer{padding:40px 0 100px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:.85rem}
+footer .script{font-size:2rem;display:block;margin-bottom:4px}
+
+/* Sticky mobile CTA */
+.sticky-cta{
+  position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;display:none;
+  width:min(92%,420px);
+}
+.sticky-cta .btn{width:100%;box-shadow:0 10px 36px rgba(0,0,0,.6),0 8px 30px rgba(232,195,106,.3)}
+@media(max-width:860px){.sticky-cta{display:block}}
+
+
+/* Global robustness */
+html{-webkit-text-size-adjust:100%;overflow-x:hidden}
+body{overflow-x:hidden;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+a,button{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--gold-1);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--gold-2);color:#2a1a04;padding:10px 16px;border-radius:8px;z-index:200}
+.skip:focus{left:8px}
+@media(max-width:600px){section{padding:64px 0}.section-head{margin-bottom:32px}.btn{padding:14px 24px}.loc-card{padding:24px}}
+@media(max-width:380px){.brand span{font-size:1.35rem}.nav .btn{display:none}}
+@media(hover:none){.pass:hover,.contact-list a:hover,.btn:hover{transform:none}}
+
+/* Mobile menu */
+.burger{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:transparent;cursor:pointer;place-items:center;color:var(--gold-1)}
+.burger span,.burger span::before,.burger span::after{display:block;width:20px;height:2px;background:currentColor;border-radius:2px;position:relative;transition:.25s}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.burger[aria-expanded="true"] span{background:transparent}
+.burger[aria-expanded="true"] span::before{top:0;transform:rotate(45deg)}
+.burger[aria-expanded="true"] span::after{top:0;transform:rotate(-45deg)}
+.mnav{display:none}
+@media(max-width:860px){
+  .burger{display:grid}
+  .nav .btn{display:none}
+  .mnav{display:block;position:fixed;left:0;right:0;top:68px;background:rgba(13,10,7,.97);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:10px 6% 22px;transform:translateY(-130%);transition:transform .35s;z-index:49}
+  .mnav.open{transform:none}
+  .mnav a{display:block;padding:14px 4px;border-bottom:1px solid rgba(232,195,106,.12);letter-spacing:.14em;text-transform:uppercase;font-size:.86rem;color:var(--cream)}
+  .nav{gap:12px}
+  .brand{margin-right:auto}
+}
+
+/* Cookie banner */
+.ck{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translate(-50%,160%);width:min(760px,94%);z-index:120;
+  background:linear-gradient(160deg,#241a0e,#120d08);border:1px solid var(--gold-3);border-radius:22px;padding:22px 24px;
+  box-shadow:0 24px 70px rgba(0,0,0,.7);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.ck.show{transform:translate(-50%,0)}
+.ck h3{font-size:1.5rem;display:flex;gap:10px;align-items:center}
+.ck p{color:var(--muted);font-size:.86rem;margin:8px 0 16px}
+.ck p a{color:var(--gold-1);text-decoration:underline}
+.ck-actions{display:flex;flex-wrap:wrap;gap:10px}
+.ck-actions .btn{padding:11px 22px;font-size:.8rem;flex:1 1 150px}
+.ck-opts{display:none;margin-bottom:16px;gap:10px;flex-direction:column}
+.ck.detail .ck-opts{display:flex}
+.ck-opt{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:.84rem}
+.ck-opt small{display:block;color:var(--muted);font-size:.76rem}
+.ck-opt input{width:44px;height:24px;accent-color:#b8862b;flex:none}
+.ck-fab{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));width:44px;height:44px;border-radius:50%;z-index:55;display:none;
+  place-items:center;background:#1c150d;border:1px solid var(--gold-3);cursor:pointer;font-size:1.2rem}
+.ck-fab.on{display:grid}
+@media(max-width:860px){.ck-fab{bottom:calc(84px + env(safe-area-inset-bottom))}}
+@media(max-width:520px){.ck{padding:18px}.ck-actions .btn{flex:1 1 100%}}
+
+/* Privacy modal */
+.pm{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:150;display:none;align-items:center;justify-content:center;padding:18px}
+.pm.open{display:flex}
+.pm-box{background:#16110b;border:1px solid var(--gold-3);border-radius:22px;max-width:640px;max-height:86vh;overflow:auto;padding:30px}
+.pm-box h3{font-size:2rem;margin-bottom:10px}
+.pm-box h4{color:var(--gold-1);margin:16px 0 4px;font-size:.95rem}
+.pm-box p,.pm-box li{color:var(--muted);font-size:.88rem}
+.pm-box ul{padding-left:18px}
+.sticky-cta{bottom:calc(16px + env(safe-area-inset-bottom))}
+footer a{color:var(--gold-1);text-decoration:underline;cursor:pointer;background:none;border:0;font:inherit}
+
+/* Reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- Újrahasznosítható lótusz-szimbólum -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbe6a1"/><stop offset=".5" stop-color="#e8c36a"/><stop offset="1" stop-color="#b8862b"/>
+    </linearGradient>
+    <symbol id="lotus" viewBox="0 0 120 100">
+      <g fill="none" stroke="url(#gg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M60 8C73 26 73 52 60 72 47 52 47 26 60 8Z"/>
+        <path d="M24 30c22 0 35 14 36 42C37 71 24 58 24 30Z"/>
+        <path d="M96 30c0 28-13 41-36 42 1-28 14-42 36-42Z"/>
+        <path d="M6 54c18 1 33 8 54 26-24 6-47-2-54-26Z"/>
+        <path d="M114 54c-7 24-30 32-54 26 21-18 36-25 54-26Z"/>
+        <path d="M30 90c20-8 40-8 60 0"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#arak">Ugrás a tartalomhoz</a>
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="brand" aria-label="Energy Masszázs Mende">
+      <svg><use href="#lotus"/></svg>
+      <span class="gold-text">Energy Masszázs</span>
+    </a>
+    <ul>
+      <li><a href="#arak">Árlista</a></li>
+      <li><a href="#berletek">Bérletek</a></li>
+      <li><a href="#idopontok">Időpontok</a></li>
+      <li><a href="#rolunk">Rólunk</a></li>
+      <li><a href="#kapcsolat">Kapcsolat</a></li>
+    </ul>
+    <a href="#idopontok" class="btn btn-gold">Időpontfoglalás</a>
+    <button class="burger" id="burger" aria-label="Menü" aria-expanded="false" aria-controls="mnav"><span></span></button>
+  </div>
+</header>
+<nav class="mnav" id="mnav" aria-label="Mobil menü">
+  <a href="#arak">Árlista</a><a href="#berletek">Bérletek</a><a href="#idopontok">Időpontok</a><a href="#rolunk">Rólunk</a><a href="#kapcsolat">Kapcsolat</a>
+</nav>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="rv">
+      <div class="promo-chip" id="heroPromo">✦ Decemberi akció <b>−20%</b> minden masszázsra</div>
+      <h1>
+        <span class="script gold-text">Energy</span>
+        <span class="gold-text">Masszázs</span>
+        <span class="place">Mende</span>
+      </h1>
+      <p class="tagline">Test • Lélek • Egyensúly</p>
+      <p class="lead">Sport, svéd, relax, aromaolajos és még sok más masszázs Mendén. Lazulj el, töltődj fel – foglald le a saját időpontodat még ma!</p>
+      <div class="hero-actions">
+        <a href="#idopontok" class="btn btn-gold">Szabad időpontok</a>
+        <a href="#arak" class="btn btn-ghost">Árlista megtekintése</a>
+      </div>
+    </div>
+    <div class="hero-art rv" aria-hidden="true">
+      <div class="ring"></div><div class="ring r2"></div><div class="glow"></div>
+      <svg class="lotus"><use href="#lotus"/></svg>
+      <div class="price-badge"><div><b id="badgePct">−20%</b><small>kedvezmény</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- RIBBON -->
+<div class="ribbon" aria-hidden="true">
+  <div class="ribbon-track" id="ribbon"></div>
+</div>
+
+<!-- ÁRLISTA -->
+<section id="arak">
+  <div class="wrap">
+    <div class="section-head rv">
+      <span class="eyebrow">Masszázs kínálatunk</span>
+      <h2 class="gold-text">Árlista</h2>
+      <p class="lead">Válaszd ki a számodra ideális masszázst és időtartamot. Az árak forintban értendők.</p>
+      <div class="divider"><svg><use href="#lotus"/></svg></div>
+    </div>
+
+    <div class="tabs rv" role="tablist" aria-label="Kedvezmény nézet">
+      <button class="tab" role="tab" aria-selected="true" data-mode="promo">Akciós árak</button>
+      <button class="tab" role="tab" aria-selected="false" data-mode="base">Eredeti árak</button>
+    </div>
+
+    <div class="price-table rv" id="priceTable" role="table" aria-label="Masszázs árlista"></div>
+    <p class="discount-note" id="discountNote"></p>
+  </div>
+</section>
+
+<!-- BÉRLETEK -->
+<section id="berletek" class="passes">
+  <div class="wrap">
+    <div class="section-head rv">
+      <span class="eyebrow">Bérlet akció</span>
+      <h2 class="gold-text">Masszázsbérletek kedvezményes áron</h2>
+      <p class="lead">Rendszeres masszázs, rendszeres feltöltődés – bérlettel még kedvezőbben.</p>
+      <div class="divider"><svg><use href="#lotus"/></svg></div>
+    </div>
+    <div class="pass-grid" id="passGrid"></div>
+    <p class="pass-note rv">A 90 és 120 perces bérletek bármely masszázsomra felhasználhatók.</p>
+  </div>
+</section>
+
+<!-- SZABAD IDŐPONTOK -->
+<section id="idopontok">
+  <div class="wrap">
+    <div class="section-head rv">
+      <span class="eyebrow">Erre a hétre</span>
+      <h2 class="gold-text">Szabad időpontok masszázsra</h2>
+      <p class="lead">Kattints egy időpontra, és írj üzenetet – visszaigazolom a foglalásod.</p>
+      <div class="divider"><svg><use href="#lotus"/></svg></div>
+    </div>
+    <div class="slot-box rv">
+      <div class="slot-top">
+        <div>
+          <span class="eyebrow">Heti szabad időpontok</span>
+          <h3 style="font-size:2rem;margin-top:4px">Foglalj még ma!</h3>
+        </div>
+        <div class="off" id="slotOff">−20% kedvezmény</div>
+      </div>
+      <div class="slot-grid" id="slotGrid"></div>
+      <div class="slot-cta"><a href="#kapcsolat" class="btn btn-gold">Érdeklődöm üzenetben</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- RÓLUNK -->
+<section id="rolunk">
+  <div class="wrap">
+    <div class="section-head rv">
+      <span class="eyebrow">Miért az Energy Masszázs?</span>
+      <h2 class="gold-text">Test • Lélek • Egyensúly</h2>
+      <div class="divider"><svg><use href="#lotus"/></svg></div>
+    </div>
+    <div class="about-grid">
+      <div class="feat rv">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="10" r="4"/><path d="M12 22c8 4 16 4 24 0M24 18v12m0 0-8 14m8-14 8 14"/></svg>
+        <h3 class="gold-text">Test</h3>
+        <p>Sport, svéd, manager és talpmasszázs – oldja a feszültséget, frissíti az izmokat és segíti a regenerálódást.</p>
+      </div>
+      <div class="feat rv">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 40S6 29 6 17a9 9 0 0 1 18-2 9 9 0 0 1 18 2c0 12-18 23-18 23Z"/></svg>
+        <h3 class="gold-text">Lélek</h3>
+        <p>Relax és aromaolajos kezelések nyugtató illatokkal, kellemes környezetben – hogy valóban ki tudj kapcsolni.</p>
+      </div>
+      <div class="feat rv">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="16"/><path d="M24 8a8 8 0 0 1 0 16 8 8 0 0 0 0 16"/><circle cx="24" cy="16" r="1.5"/><circle cx="24" cy="32" r="1.5"/></svg>
+        <h3 class="gold-text">Egyensúly</h3>
+        <p>Rendszeres masszázzsal visszatalálsz a saját ritmusodhoz – bérlettel kedvezőbben, időpontra, nyugodt tempóban.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HELYSZÍN + KAPCSOLAT -->
+<section id="kapcsolat" style="padding-top:20px">
+  <div class="wrap loc">
+    <div class="loc-card rv">
+      <span class="eyebrow">Helyszín</span>
+      <h3 class="gold-text">Mende</h3>
+      <div class="pin">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 29S6 20 6 13a10 10 0 0 1 20 0c0 7-10 16-10 16Z"/><circle cx="16" cy="13" r="3.5"/></svg>
+        <span id="addr">Mende</span>
+      </div>
+      <p class="lead">Időpontfoglalás előzetes egyeztetéssel. Írj nekem, és megtaláljuk a számodra legjobb időpontot.</p>
+      <div class="contact-list" id="contactList"></div>
+    </div>
+    <div class="loc-card cta-card rv">
+      <span class="script">Várlak szeretettel!</span>
+      <p>Időpont foglalásáért keress bizalommal. Lazulj el, töltődj fel!</p>
+      <div><a href="#" class="btn btn-gold" id="mainCta">Üzenetet küldök</a></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="script gold-text">Energy Masszázs</span>
+    Mende • Test • Lélek • Egyensúly<br>
+    © <span id="yr"></span> Energy Masszázs. Minden jog fenntartva.<br>
+    <button type="button" id="openPrivacy">Adatkezelési tájékoztató</button> • <button type="button" id="openCookie">Cookie beállítások</button>
+  </div>
+</footer>
+
+
+<div class="ck" id="ck" role="dialog" aria-live="polite" aria-labelledby="ckT">
+  <h3 id="ckT"><span aria-hidden="true">🍪</span> Sütik és adatvédelem</h3>
+  <p>Az oldal működéséhez szükséges sütiket használunk. Az opcionális szolgáltatások (pl. Google Fonts betűtípusok) csak a hozzájárulásoddal töltődnek be. Bármikor módosíthatod. <a href="#" data-privacy>Részletek</a></p>
+  <div class="ck-opts">
+    <label class="ck-opt"><span>Szükséges<small>Az oldal alapműködése, a döntésed megjegyzése. Mindig aktív.</small></span><input type="checkbox" checked disabled></label>
+    <label class="ck-opt"><span>Külső szolgáltatások<small>Google Fonts (szép betűtípusok). Betöltéskor IP-címed a Google-hoz kerül.</small></span><input type="checkbox" id="ckExt"></label>
+    <label class="ck-opt"><span>Statisztika<small>Jelenleg nem használunk analitikát.</small></span><input type="checkbox" id="ckStat"></label>
+  </div>
+  <div class="ck-actions">
+    <button class="btn btn-gold" id="ckAll">Mindet elfogadom</button>
+    <button class="btn btn-ghost" id="ckNec">Csak szükséges</button>
+    <button class="btn btn-ghost" id="ckSet">Beállítások</button>
+  </div>
+</div>
+<button class="ck-fab" id="ckFab" aria-label="Cookie beállítások">🍪</button>
+
+<div class="pm" id="pm" role="dialog" aria-modal="true" aria-labelledby="pmT">
+  <div class="pm-box">
+    <h3 class="gold-text" id="pmT">Adatkezelési tájékoztató</h3>
+    <h4>Milyen adatokat kezelünk?</h4>
+    <p>Az oldal nem gyűjt személyes adatot űrlapon keresztül. Ha üzenetet írsz vagy telefonálsz, az általad megadott adatokat kizárólag az időpontfoglalás intézéséhez használjuk.</p>
+    <h4>Sütik / helyi tárolás</h4>
+    <ul><li><b>Szükséges:</b> a cookie-döntésed megjegyzése (böngésző helyi tárolója, 12 hónap).</li>
+    <li><b>Külső szolgáltatások:</b> Google Fonts – csak hozzájárulás után töltődik be.</li>
+    <li><b>Statisztika:</b> jelenleg nincs.</li></ul>
+    <h4>Jogaid</h4>
+    <p>Hozzájárulásodat bármikor visszavonhatod a lábléc „Cookie beállítások” gombjával. Adatkezelési kérdéseiddel keress bizalommal a megadott elérhetőségeken.</p>
+    <p style="margin-top:12px"><i>Megjegyzés az üzemeltetőnek: a pontos adatkezelői adatokat (név, cím, e-mail) töltsd ki az éles indulás előtt.</i></p>
+    <div style="margin-top:20px"><button class="btn btn-gold" id="pmClose">Bezárás</button></div>
+  </div>
+</div>
+
+<div class="sticky-cta"><a href="#idopontok" class="btn btn-gold">✦ Időpontfoglalás</a></div>
+
+<script>
+/* ===========================================================
+   SZERKESZTHETŐ ADATOK – itt tudod frissíteni a tartalmat
+   =========================================================== */
+const CONFIG = {
+  // Aktuális kedvezmény % (0 = nincs akció). Az árak és a feliratok ebből számolódnak.
+  discount: 20,
+  promoName: "Decemberi akció",
+
+  // Kapcsolat – töltsd ki, ami van; az üres mezők nem jelennek meg.
+  contact: {
+    address:   "Mende",                // pl. "Mende, Fő utca 1."
+    phone:     "",                     // pl. "+36 30 123 4567"
+    messenger: "",                     // pl. "https://m.me/oldalneve"
+    facebook:  "",                     // pl. "https://facebook.com/oldalneve"
+    instagram: "",                     // pl. "https://instagram.com/profilneve"
+    email:     ""                      // pl. "info@energymasszazs.hu"
+  },
+
+  // Szabad időpontok – év-hónap-nap formában. A múltbeli napok automatikusan eltűnnek.
+  slots: [
+    { date: "2026-12-01", times: ["11:30","14:00","16:00","17:30","18:30"] },
+    { date: "2026-12-02", times: ["18:30","19:30"] },
+    { date: "2026-12-03", times: ["18:45","19:45"] },
+    { date: "2026-12-04", times: ["20:30"] },
+    { date: "2026-12-06", times: ["18:30","19:30"] }
+  ]
+};
+
+// Alapárak (Ft) – 30 / 60 / 90 / 120 perc; null = nincs ilyen időtartam
+const SERVICES = [
+  { icon:"🏃", name:"Sport masszázs",             p:[6200,12400,18600,24800] },
+  { icon:"🛡", name:"Svéd masszázs",              p:[6200,12400,18600,24800] },
+  { icon:"🌸", name:"Relax masszázs",             p:[5500,11000,16500,22000] },
+  { icon:"💧", name:"Aromaolajos masszázs",       p:[5500,11000,16500,22000] },
+  { icon:"💼", name:"Manager masszázs",           p:[6200,12400,18600,24800] },
+  { icon:"🌿", name:"Sheavajas masszázs",         p:[6200,12400,18600,24800] },
+  { icon:"✨", name:"Frissítő talp- és lábmasszázs", p:[5000,10000,15000,null] },
+  { icon:"🦶", name:"Talpmasszázs",               p:[5000,10000,null,null] },
+  { icon:"🦵", name:"Lábmasszázs",                p:[5000,10000,null,null] },
+  { icon:"💪", name:"Karmasszázs",                p:[5000,10000,null,null] },
+  { icon:"🧘", name:"Hát-váll-derék masszázs",    p:[5500,11000,null,null] }
+];
+
+const PASSES = [
+  { len:"30 perces", sub:"masszázs", a:14000, b:31500 },
+  { len:"60 perces", sub:"masszázs", a:19600, b:35000, tag:"Népszerű" },
+  { len:"90 perces", sub:"bármely masszázsom", a:33600, b:49000 },
+  { len:"120 perces", sub:"bármely masszázsom", a:42000, b:61600 }
+];
+const PASS_DISCOUNT = 30;
+
+/* =========================== Megjelenítés =========================== */
+const $ = s => document.querySelector(s);
+const ft = n => n.toLocaleString("hu-HU").replace(/ /g," ") + " Ft";
+const D = CONFIG.discount;
+const disc = n => Math.round(n * (100 - D) / 100 / 10) * 10;
+
+// Hero / feliratok
+$("#heroPromo").innerHTML = D ? `✦ ${CONFIG.promoName} <b>−${D}%</b> minden masszázsra` : "✦ Foglalj időpontot még ma";
+$("#badgePct").textContent = D ? `−${D}%` : "✦";
+$("#slotOff").textContent = D ? `−${D}% kedvezmény` : "Szabad időpontok";
+$("#ribbon").innerHTML = (D
+  ? [`${CONFIG.promoName} −${D}%`,"Test • Lélek • Egyensúly","Masszázsbérletek −30%","Mende"]
+  : ["Test • Lélek • Egyensúly","Masszázsbérletek −30%","Mende"]
+).concat(D
+  ? [`${CONFIG.promoName} −${D}%`,"Test • Lélek • Egyensúly","Masszázsbérletek −30%","Mende"]
+  : ["Test • Lélek • Egyensúly","Masszázsbérletek −30%","Mende"]
+).map(t => `<span>${t}</span>`).join("");
+
+// Árlista
+let mode = D ? "promo" : "base";
+const durs = ["30 perc","60 perc","90 perc","120 perc"];
+function renderPrices(){
+  const showPromo = mode === "promo" && D > 0;
+  $("#priceTable").innerHTML =
+    `<div class="pt-head" role="row"><span>Masszázs típusa</span>${durs.map(d=>`<span>${d}</span>`).join("")}</div>` +
+    SERVICES.map(s => `
+      <div class="pt-row" role="row">
+        <div class="name"><i aria-hidden="true">${s.icon}</i>${s.name}</div>
+        ${s.p.map((v,i)=> v == null
+          ? `<div class="p none" data-d="${durs[i]}">–</div>`
+          : showPromo
+            ? `<div class="p" data-d="${durs[i]}"><s>${ft(v)}</s><em>${ft(disc(v))}</em></div>`
+            : `<div class="p" data-d="${durs[i]}">${ft(v)}</div>`
+        ).join("")}
+      </div>`).join("");
+  $("#discountNote").innerHTML = showPromo
+    ? `<b>${CONFIG.promoName}:</b> −${D}% kedvezmény minden masszázsra.`
+    : (D ? "Az eredeti árak az akció nélküli listaárak." : "");
+}
+document.querySelectorAll(".tab").forEach(t => {
+  if (!D) t.parentElement.style.display = "none";
+  t.addEventListener("click", () => {
+    mode = t.dataset.mode;
+    document.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-selected", x === t));
+    renderPrices();
+  });
+});
+renderPrices();
+
+// Bérletek
+$("#passGrid").innerHTML = PASSES.map(p => `
+  <div class="pass rv">
+    ${p.tag ? `<span class="tag">${p.tag}</span>` : `<span class="tag">−${PASS_DISCOUNT}%</span>`}
+    <h3 class="gold-text">${p.len}<small>${p.sub}</small></h3>
+    <div class="opt"><span>5 alkalmas bérlet</span><b>${ft(p.a)}</b></div>
+    <div class="opt"><span>10 alkalmas bérlet</span><b>${ft(p.b)}</b></div>
+  </div>`).join("");
+
+// Szabad időpontok (csak a mai és jövőbeli napok)
+const days = ["vasárnap","hétfő","kedd","szerda","csütörtök","péntek","szombat"];
+const todayLocal = (() => { const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; })();
+const upcoming = CONFIG.slots.filter(s => s.date >= todayLocal);
+const msgHref = (CONFIG.contact.messenger || CONFIG.contact.facebook || CONFIG.contact.instagram || (CONFIG.contact.phone ? "tel:"+CONFIG.contact.phone.replace(/\s/g,"") : "#kapcsolat"));
+$("#slotGrid").innerHTML = upcoming.length
+  ? upcoming.map(s => {
+      const d = new Date(s.date + "T12:00:00");
+      return `<div class="day">
+        <h4>${String(d.getMonth()+1).padStart(2,"0")}.${String(d.getDate()).padStart(2,"0")}. <span>${days[d.getDay()]}</span></h4>
+        <div class="times">${s.times.map(t=>`<a href="${msgHref}" ${msgHref.startsWith("http")?'target="_blank" rel="noopener"':""}>${t}</a>`).join("")}</div>
+      </div>`;
+    }).join("")
+  : `<p class="slot-empty">Jelenleg nincs meghirdetett szabad időpont – írj üzenetet, és megkeressük a számodra megfelelőt!</p>`;
+
+// Kapcsolat
+const C = CONFIG.contact;
+$("#addr").textContent = C.address || "Mende";
+const items = [
+  C.phone     && { h:"tel:"+C.phone.replace(/\s/g,""), i:"📞", t:C.phone, s:"Hívj, vagy írj SMS-t" },
+  C.messenger && { h:C.messenger, i:"💬", t:"Messenger", s:"Érdeklődj üzenetben" },
+  C.facebook  && { h:C.facebook,  i:"👍", t:"Facebook",  s:"Kövess az aktuális akciókért" },
+  C.instagram && { h:C.instagram, i:"📸", t:"Instagram", s:"Kövess az aktuális akciókért" },
+  C.email     && { h:"mailto:"+C.email, i:"✉️", t:C.email, s:"Írj e-mailt" }
+].filter(Boolean);
+$("#contactList").innerHTML = items.length
+  ? items.map(x => `<a href="${x.h}" ${x.h.startsWith("http")?'target="_blank" rel="noopener"':""}><span aria-hidden="true">${x.i}</span><div><b>${x.t}</b><small>${x.s}</small></div></a>`).join("")
+  : `<p class="lead" style="font-size:.9rem">Kapcsolati adatok hamarosan. (Szerkeszd a <code>CONFIG.contact</code> részt az <code>index.html</code>-ben.)</p>`;
+$("#mainCta").href = msgHref;
+if (msgHref.startsWith("http")) { $("#mainCta").target = "_blank"; $("#mainCta").rel = "noopener"; }
+
+$("#yr").textContent = new Date().getFullYear();
+
+
+// Mobil menü
+const burger=$("#burger"), mnav=$("#mnav");
+burger.addEventListener("click",()=>{const o=mnav.classList.toggle("open");burger.setAttribute("aria-expanded",o)});
+mnav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{mnav.classList.remove("open");burger.setAttribute("aria-expanded","false")}));
+
+// Cookie hozzájárulás
+const CK_KEY="em_consent_v1";
+const ck=$("#ck"), ckFab=$("#ckFab");
+function loadFonts(){
+  if(document.getElementById("gfonts")) return;
+  ["https://fonts.googleapis.com","https://fonts.gstatic.com"].forEach(h=>{const l=document.createElement("link");l.rel="preconnect";l.href=h;if(h.includes("gstatic"))l.crossOrigin="";document.head.appendChild(l)});
+  const l=document.createElement("link");l.id="gfonts";l.rel="stylesheet";
+  l.href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@400;500;600;700&display=swap";
+  document.head.appendChild(l);
+}
+function getConsent(){try{const c=JSON.parse(localStorage.getItem(CK_KEY));if(c&&Date.now()-c.t<31536e6)return c}catch(e){}return null}
+function applyConsent(c){ if(c.ext) loadFonts(); /* if(c.stat){ ide jöhet az analitika kódja } */ }
+function saveConsent(ext,stat){
+  const c={ext,stat,t:Date.now()};
+  try{localStorage.setItem(CK_KEY,JSON.stringify(c))}catch(e){}
+  applyConsent(c); ck.classList.remove("show","detail"); ckFab.classList.add("on");
+}
+function openCk(){const c=getConsent()||{};$("#ckExt").checked=!!c.ext;$("#ckStat").checked=!!c.stat;ck.classList.add("show");ckFab.classList.remove("on")}
+$("#ckAll").onclick=()=>saveConsent(true,true);
+$("#ckNec").onclick=()=>saveConsent(false,false);
+$("#ckSet").onclick=()=>{ if(ck.classList.contains("detail")) saveConsent($("#ckExt").checked,$("#ckStat").checked); else {ck.classList.add("detail");$("#ckSet").textContent="Mentés"} };
+ckFab.onclick=openCk; $("#openCookie").onclick=openCk;
+const saved=getConsent();
+if(saved){applyConsent(saved);ckFab.classList.add("on")} else setTimeout(()=>ck.classList.add("show"),700);
+
+// Adatkezelési ablak
+const pm=$("#pm");
+const openPm=e=>{e&&e.preventDefault();pm.classList.add("open")};
+document.querySelectorAll("[data-privacy]").forEach(a=>a.onclick=openPm);
+$("#openPrivacy").onclick=openPm; $("#pmClose").onclick=()=>pm.classList.remove("open");
+pm.addEventListener("click",e=>{if(e.target===pm)pm.classList.remove("open")});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){pm.classList.remove("open");mnav.classList.remove("open")}});
+
+// Scroll reveal
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }), {threshold:.12});
+document.querySelectorAll(".rv").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
