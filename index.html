@@ -16,7 +16,7 @@
 <meta property="og:locale" content="hu_HU">
 <meta property="og:title" content="Energy Masszázs Mende – Test • Lélek • Egyensúly">
 <meta property="og:description" content="Masszázs Mendén: árlista, bérletek, szabad időpontok. Foglalj még ma!">
-<meta property="og:image" content="assets/og-image.png">
+<meta property="og:image" content="assets/masszor.jpg">
 <meta name="twitter:card" content="summary_large_image">
 
 <style>
@@ -334,6 +334,20 @@ a,button{-webkit-tap-highlight-color:transparent}
 .sticky-cta{bottom:calc(16px + env(safe-area-inset-bottom))}
 footer a{color:var(--gold-1);text-decoration:underline;cursor:pointer;background:none;border:0;font:inherit}
 
+
+/* Photo */
+.photo-frame{position:relative;width:86%;aspect-ratio:4/5;border-radius:999px 999px 28px 28px;overflow:hidden;
+  border:2px solid var(--gold-2);box-shadow:0 0 0 8px rgba(232,195,106,.12),0 30px 80px rgba(0,0,0,.6),0 0 90px rgba(232,195,106,.18);background:#1c150d}
+.photo-frame img{width:100%;height:100%;object-fit:cover;object-position:35% 20%}
+.photo-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 65%,rgba(13,10,7,.55))}
+.hero-art{aspect-ratio:auto;min-height:420px}
+.about-intro{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:center;margin-bottom:46px}
+.about-intro .photo-frame{width:100%;border-radius:28px;aspect-ratio:1}
+.about-intro .photo-frame img{object-position:75% 25%}
+.about-intro h3{font-size:2.3rem;margin:6px 0 12px}
+.about-intro p{color:var(--muted);margin-bottom:14px}
+@media(max-width:860px){.about-intro{grid-template-columns:1fr;gap:26px;text-align:center}.hero-art{min-height:0}.hero-art .photo-frame{width:min(300px,78%)}.price-badge{width:104px;height:104px;right:4%}.price-badge b{font-size:1.9rem}}
+
 /* Reveal */
 .rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}
 .rv.in{opacity:1;transform:none}
@@ -406,10 +420,15 @@ footer a{color:var(--gold-1);text-decoration:underline;cursor:pointer;background
         <a href="#arak" class="btn btn-ghost">Árlista megtekintése</a>
       </div>
     </div>
-    <div class="hero-art rv" aria-hidden="true">
-      <div class="ring"></div><div class="ring r2"></div><div class="glow"></div>
-      <svg class="lotus"><use href="#lotus"/></svg>
-      <div class="price-badge"><div><b id="badgePct">−20%</b><small>kedvezmény</small></div></div>
+    <div class="hero-art rv">
+      <div class="ring" aria-hidden="true"></div><div class="ring r2" aria-hidden="true"></div><div class="glow" aria-hidden="true"></div>
+      <figure class="photo-frame">
+        <picture>
+          <source srcset="assets/masszor.webp" type="image/webp">
+          <img src="assets/masszor.jpg" width="900" height="900" alt="Az Energy Masszázs Mende masszőrje a masszázsszobában" fetchpriority="high">
+        </picture>
+      </figure>
+      <div class="price-badge" aria-hidden="true"><div><b id="badgePct">−20%</b><small>kedvezmény</small></div></div>
     </div>
   </div>
 </section>
@@ -483,6 +502,18 @@ footer a{color:var(--gold-1);text-decoration:underline;cursor:pointer;background
       <span class="eyebrow">Miért az Energy Masszázs?</span>
       <h2 class="gold-text">Test • Lélek • Egyensúly</h2>
       <div class="divider"><svg><use href="#lotus"/></svg></div>
+    </div>
+        <div class="about-intro rv">
+      <figure class="photo-frame">
+        <picture><source srcset="assets/masszor-480.webp" type="image/webp"><img src="assets/masszor.jpg" loading="lazy" width="900" height="900" alt="Masszőr az Energy Masszázs Mende táblája előtt"></picture>
+      </figure>
+      <div>
+        <span class="eyebrow">Üdvözöllek Mendén</span>
+        <h3 class="gold-text">Lazulj el, töltődj fel!</h3>
+        <p>Az Energy Masszázs nyugodt, meghitt hangulatú tere arra szolgál, hogy a hétköznapok feszültségét magad mögött hagyd. Gyertyafény, aromák, kényelmes környezet – és egy masszázs, amit a te igényeidre szabunk.</p>
+        <p>Foglalj időpontot üzenetben, és megtaláljuk a számodra legjobbat.</p>
+        <a href="#kapcsolat" class="btn btn-gold" style="margin-top:6px">Időpontot kérek</a>
+      </div>
     </div>
     <div class="about-grid">
       <div class="feat rv">
